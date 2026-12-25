@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{background:#2d2d2d;color:#ddd;font:13px sans-serif;padding:8px}select,button{width:100%;margin-top:6px;padding:4px}</style>
+<label for="s">Sound</label>
+<select id="s"></select>
+<button id="r">Reload list</button>
+<p id="e"></p>
+<script>
+let ws, uuid, action, current;
+const s = document.getElementById('s');
+const send = m => ws.send(JSON.stringify(m));
+const list = () => send({ event: 'sendToPlugin', context: uuid, action, payload: { list: true } });
+function connectElgatoStreamDeckSocket(port, id, register, info, actionInfo) {
+  uuid = id;
+  const a = JSON.parse(actionInfo);
+  action = a.action;
+  current = (a.payload.settings || {}).index;
+  ws = new WebSocket('ws://127.0.0.1:' + port);
+  ws.onopen = () => { send({ event: register, uuid }); list(); };
+  ws.onmessage = m => {
+    const d = JSON.parse(m.data);
+    if (d.event !== 'sendToPropertyInspector') return;
+    document.getElementById('e').textContent = d.payload.error;
+    s.replaceChildren(new Option('Choose a sound', ''), ...d.payload.sounds.map(x => new Option(x.index + '. ' + x.title, x.index)));
+    s.value = current || '';
+  };
+}
+s.onchange = () => { current = s.value; send({ event: 'setSettings', context: uuid, payload: { index: Number(current) } }); };
+document.getElementById('r').onclick = list;
+</script>

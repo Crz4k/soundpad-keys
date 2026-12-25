@@ -1,0 +1,21 @@
+{
+  "Name": "Soundpad Keys",
+  "Version": "1.0.0",
+  "Author": "Crz4k",
+  "Description": "Play and stop Soundpad sounds from your Stream Dock",
+  "Category": "Soundpad Keys",
+  "CategoryIcon": "images/play.png",
+  "Icon": "images/play.png",
+  "CodePath": "plugin/index.js",
+  "Nodejs": { "Version": "20" },
+  "SDKVersion": 1,
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
+  "Software": { "MinimumVersion": "2.9" },
+  "Actions": [
+    { "UUID": "com.custom.soundpad.play", "Name": "Play Sound", "Tooltip": "Play a Soundpad sound",
+      "Icon": "images/play.png", "Controllers": ["Keypad"], "PropertyInspectorPath": "pi/index.html",
+      "States": [{ "Image": "images/play.png" }] },
+    { "UUID": "com.custom.soundpad.stop", "Name": "Stop Sound", "Tooltip": "Stop Soundpad playback",
+      "Icon": "images/stop.png", "Controllers": ["Keypad"], "States": [{ "Image": "images/stop.png" }] }
+  ]
+}
